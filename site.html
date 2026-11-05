@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070305">
+<title>Para o meu amor ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site-preview.css">
+<style>
+/* Camada exclusiva da prévia comercial — visual integrado ao site original. */
+:root{
+  --preview-red:#ff3158;
+  --preview-red-soft:#ff7188;
+  --preview-panel:rgba(18,6,10,.78);
+}
+.preview-plan-chip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin:18px auto 0;
+  padding:8px 14px;
+  border:1px solid rgba(255,49,88,.28);
+  border-radius:999px;
+  background:rgba(255,49,88,.07);
+  color:#ff7188;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.preview-lock{
+  position:relative;
+  overflow:hidden;
+  border-radius:24px;
+}
+.preview-lock.is-locked{
+  min-height:300px;
+}
+.preview-lock.is-locked>*:not(.locked-overlay){
+  opacity:.5;
+  filter:blur(1.5px);
+}
+.locked-overlay{
+  display:none;
+  position:absolute;
+  inset:0;
+  z-index:30;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:linear-gradient(180deg,rgba(4,2,4,.45),rgba(4,2,4,.82));
+  backdrop-filter:blur(4px);
+}
+.preview-lock.is-locked .locked-overlay{display:flex}
+.locked-box{
+  width:min(450px,92vw);
+  padding:28px 25px;
+  text-align:center;
+  border:1px solid rgba(255,49,88,.28);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(36,7,14,.96),rgba(10,4,7,.97));
+  box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 45px rgba(255,49,88,.08);
+}
+.locked-box .lock-icon{font-size:26px;margin-bottom:10px}
+.locked-box strong{display:block;font-size:18px;margin-bottom:7px}
+.locked-box p{color:#b8aaae;line-height:1.65;margin-bottom:16px;font-size:13px}
+.locked-box button{
+  border:0;border-radius:999px;padding:12px 18px;
+  background:linear-gradient(135deg,#ff3158,#a40032);
+  color:#fff;font-weight:800;font-size:12px;cursor:pointer;
+  box-shadow:0 10px 30px rgba(255,49,88,.18);
+}
+.demo-note{
+  max-width:760px;
+  margin:-28px auto 20px;
+  padding:0 20px;
+  text-align:center;
+  color:#696064;
+  font-size:10px;
+  letter-spacing:.2px;
+  line-height:1.7;
+}
+.demo-note strong{color:#9e8d93}
+.hero-photo{
+  width:min(340px,82vw);
+  aspect-ratio:4/5;
+  margin:30px auto 0;
+  border-radius:28px;
+  overflow:hidden;
+  border:1px solid rgba(255,49,88,.28);
+  box-shadow:0 28px 85px rgba(0,0,0,.52),0 0 50px rgba(255,49,88,.08);
+  background:#16090d;
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo.empty{display:grid;place-items:center;color:#ff5574;font-size:68px}
+.hero-data{max-width:700px;margin:0 auto}
+.hero-data .eyebrow{display:block;margin-bottom:0}
+.preview-message{max-width:620px;margin:0 auto;color:#aaa;line-height:1.85;white-space:pre-wrap}
+.music-status{margin-top:17px;color:#777;font-size:11px}
+.music-status b{color:#ff5574}
+.preview-date{margin-top:9px;color:#666;font-size:10px;letter-spacing:1px}
+.timeline-preview{max-width:850px;margin:0 auto}
+.timeline-item p{white-space:pre-wrap}
+.heart-section .section-heading{margin-bottom:48px}
+.heart-gallery img{cursor:zoom-in}
+.reason-grid{
+  max-width:900px;margin:36px auto 0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+.reason-item{
+  padding:16px 17px;
+  border:1px solid rgba(255,49,88,.16);
+  border-radius:15px;
+  background:rgba(255,255,255,.025);
+  color:#ddd;text-align:left;
+  line-height:1.55;font-size:13px;
+}
+.reason-item span{color:#ff3158;margin-right:9px;font-weight:700}
+.letter-content{max-width:700px;margin:28px auto 0;text-align:left}
+.letter-content p{color:#321d20;line-height:1.9;margin-bottom:15px;white-space:pre-wrap}
+.letter-content .signature{font:28px "Great Vibes",cursive;color:#9e3048;margin-top:28px}
+.checkout-final{
+  text-align:center;padding:120px 20px 130px;
+  background:radial-gradient(circle,rgba(255,0,60,.18),transparent 45%),#030303;
+  border-top:1px solid rgba(255,255,255,.04);
+}
+.checkout-final h2{font-size:clamp(42px,6vw,76px);line-height:.95;margin:22px 0 38px}
+.checkout-final h2 em{font-family:"Great Vibes",cursive;color:#ff3158;font-weight:400}
+.checkout-final p{max-width:620px;margin:0 auto 25px;color:#999;line-height:1.8}
+.checkout-final button{
+  border:0;border-radius:999px;padding:16px 25px;
+  background:linear-gradient(135deg,#ff3158,#a40032);
+  color:#fff;font-weight:800;cursor:pointer;
+  box-shadow:0 16px 45px rgba(255,49,88,.22);
+}
+.checkout-final small{display:block;color:#666;margin-top:15px}
+.preview-toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);
+  z-index:500;background:#17080d;border:1px solid rgba(255,49,88,.28);
+  padding:12px 18px;border-radius:999px;color:#fff;opacity:0;
+  pointer-events:none;transition:.3s
+}
+.preview-toast.show{opacity:1;transform:translate(-50%,0)}
+.preview-photo-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+}
+.preview-photo-grid .photo-card{height:330px}
+.preview-photo-grid img{width:100%;height:100%;object-fit:cover}
+section[id],.checkout-final{scroll-margin-top:92px}
+@media(max-width:800px){
+  .preview-plan-chip{font-size:8px;padding:7px 11px}
+  .reason-grid{grid-template-columns:1fr}
+  .preview-photo-grid{grid-template-columns:repeat(2,1fr)}
+  .preview-photo-grid .photo-card{height:230px}
+  .hero-photo{width:min(310px,82vw)}
+  .demo-note{margin-top:-18px}
+}
+@media(max-width:520px){
+  .preview-photo-grid{grid-template-columns:1fr}
+  .preview-photo-grid .photo-card{height:280px}
+  .locked-box{padding:24px 19px}
+  .locked-box strong{font-size:17px}
+}
+
+/* Refinamento visual — versão 2 */
+.preview-plan-chip{display:none !important}
+.hero{padding-top:175px !important;padding-bottom:105px !important}
+.hero-content{padding-top:10px}
+.hero h1{line-height:.96 !important;margin:28px 0 20px !important}
+.hero .preview-message{min-height:28px}
+.hero-photo{margin-top:34px !important;width:min(330px,82vw) !important}
+.music-status{margin-top:16px !important}
+.scroll-hint{margin-top:34px !important}
+
+/* História mais compacta e cinematográfica */
+#historia{padding-top:115px !important;padding-bottom:115px !important}
+.timeline-preview{max-width:720px !important}
+.timeline-item{min-height:125px !important;grid-template-columns:12px 1fr !important;gap:16px !important}
+.timeline-item>div:nth-child(2):after{height:112px !important}
+.timeline-item h3{font-size:21px !important;margin-bottom:8px !important}
+.timeline-item p{max-width:560px;line-height:1.75 !important}
+
+/* Momentos: conjunto mais equilibrado */
+#momentos{padding-top:115px !important;padding-bottom:115px !important}
+.heart-section .section-heading{margin-bottom:35px !important}
+.heart-gallery{transform:scale(.92);transform-origin:center top;margin-bottom:-42px !important}
+
+/* Galeria horizontal com mais presença */
+#momentos-grid{padding-top:110px !important;padding-bottom:115px !important}
+.preview-photo-grid{max-width:980px !important;gap:12px !important}
+.preview-photo-grid .photo-card{height:300px !important;border-radius:20px;overflow:hidden;border:1px solid rgba(255,49,88,.12)}
+
+/* Motivos: menos vazio, mais foco no texto */
+#motivos{min-height:760px !important;padding-top:110px !important;padding-bottom:110px !important}
+.reason-number{font-size:96px !important}
+.reason-card{width:min(720px,100%) !important;min-height:125px !important;padding:28px 34px !important;margin-bottom:22px !important}
+.reason-card p{font-size:36px !important;line-height:1.15 !important}
+.reason-grid{margin-top:30px !important}
+
+/* Navegação e âncoras */
+.navbar{height:68px !important}
+section[id],.checkout-final{scroll-margin-top:88px !important}
+
+@media(max-width:800px){
+  .hero{padding-top:120px !important;padding-bottom:75px !important}
+  .hero h1{font-size:64px !important;line-height:.98 !important;margin-top:24px !important}
+  .hero-photo{width:min(305px,82vw) !important;margin-top:28px !important}
+  #historia{padding-top:90px !important;padding-bottom:90px !important}
+  .timeline-item{grid-template-columns:10px 1fr !important;gap:11px !important}
+  .timeline-item>div:nth-child(2):after{height:105px !important}
+  #momentos{padding-top:90px !important;padding-bottom:80px !important}
+  .heart-gallery{transform:scale(.86);margin-bottom:-65px !important}
+  #momentos-grid{padding-top:80px !important}
+  #motivos{min-height:690px !important;padding-top:90px !important;padding-bottom:90px !important}
+  .reason-number{font-size:78px !important}
+  .reason-card{min-height:115px !important;padding:24px 18px !important}
+  .reason-card p{font-size:31px !important}
+}
+</style>
+
+<style>
+/* Refinamento da seção Motivos */
+#motivos{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding-left:20px !important;
+  padding-right:20px !important;
+}
+
+#motivos::before{
+  content:"";
+  position:absolute;
+  width:520px;
+  height:360px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,49,88,.13),transparent 68%);
+  pointer-events:none;
+}
+
+#motivos > *{
+  position:relative;
+  z-index:1;
+}
+
+#motivos .reason-number{
+  margin:0 auto 8px !important;
+  font-size:12px !important;
+  line-height:1 !important;
+  letter-spacing:4px;
+  color:rgba(255,113,136,.72);
+  font-weight:700;
+}
+
+#motivos > .eyebrow{
+  display:block;
+  margin-bottom:14px;
+  color:#ff7188;
+  letter-spacing:4px;
+  font-size:10px;
+  font-weight:800;
+}
+
+#motivos h2{
+  margin:0 auto 30px !important;
+  font-size:clamp(38px,5vw,62px) !important;
+  line-height:1 !important;
+  letter-spacing:-1.5px;
+}
+
+#motivos h2 em{
+  font-family:"Great Vibes",cursive;
+  color:#ff3158;
+  font-weight:400;
+}
+
+#motivos .reason-card{
+  width:min(680px,100%) !important;
+  min-height:145px !important;
+  margin:0 auto 24px !important;
+  padding:30px 34px !important;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  border:1px solid rgba(255,49,88,.20);
+  border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,49,88,.035));
+  box-shadow:0 25px 70px rgba(0,0,0,.30),0 0 45px rgba(255,49,88,.06);
+  backdrop-filter:blur(12px);
+}
+
+#motivos .reason-card > span{
+  flex:0 0 auto;
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:#ff3158;
+  background:rgba(255,49,88,.10);
+  box-shadow:0 0 25px rgba(255,49,88,.12);
+}
+
+#motivos .reason-card p{
+  margin:0 !important;
+  color:#fff;
+  font-size:clamp(22px,3vw,32px) !important;
+  line-height:1.3 !important;
+  font-weight:500;
+}
+
+#motivos #nextReason{
+  margin-top:0;
+}
+
+#motivos #reasonCounter{
+  display:block;
+  margin-top:14px;
+  color:rgba(255,255,255,.42);
+  font-size:10px;
+  letter-spacing:1.5px;
+}
+
+#motivos .reason-grid{
+  width:min(900px,100%);
+  margin:34px auto 0 !important;
+}
+
+@media(max-width:600px){
+  #motivos h2{
+    font-size:43px !important;
+  }
+
+  #motivos .reason-card{
+    min-height:125px !important;
+    padding:24px 18px !important;
+  }
+
+  #motivos .reason-card p{
+    font-size:21px !important;
+  }
+}
+</style>
+
+
+<style>
+.hero .preview-date{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  width:max-content;
+  max-width:100%;
+  margin:18px auto 0 !important;
+  padding:7px 15px;
+  color:rgba(255,255,255,.58) !important;
+  font-size:9px !important;
+  font-weight:700;
+  letter-spacing:3px !important;
+  line-height:1;
+  text-transform:uppercase;
+}
+.hero .preview-date::before,
+.hero .preview-date::after{
+  content:"";
+  width:26px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,49,88,.75));
+}
+.hero .preview-date::after{
+  background:linear-gradient(90deg,rgba(255,49,88,.75),transparent);
+}
+#historia .timeline-item{
+  grid-template-columns:12px 1fr !important;
+}
+#historia .timeline-item > div:nth-child(2){
+  grid-column:1;
+}
+#historia .timeline-item > div:nth-child(3){
+  grid-column:2;
+}
+#motivos .reason-card{
+  margin-top:0 !important;
+}
+#motivos .reason-grid .reason-item{
+  display:flex;
+  align-items:center;
+  min-height:54px;
+}
+@media(max-width:600px){
+  .hero .preview-date{
+    gap:9px;
+    padding:7px 10px;
+    font-size:8px !important;
+    letter-spacing:2px !important;
+  }
+  .hero .preview-date::before,
+  .hero .preview-date::after{
+    width:18px;
+  }
+}
+</style>
+
+
+<style>
+/* Prévia limpa: remove blocos que estavam causando o visual quebrado */
+#historia .timeline-item,
+#motivos .reason-grid{
+  display:none !important;
+}
+</style>
+
+
+<style>
+/* 100 motivos — grade limpa e elegante */
+#motivos .reason-grid{
+  width:min(920px,100%);
+  margin:34px auto 0 !important;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  text-align:left;
+}
+
+#motivos .reason-grid .reason-item{
+  min-height:52px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:14px 16px;
+  border:1px solid rgba(255,49,88,.13);
+  border-radius:14px;
+  background:rgba(255,255,255,.025);
+  color:rgba(255,255,255,.78);
+  font-size:12px;
+  line-height:1.45;
+  transition:.25s ease;
+}
+
+#motivos .reason-grid .reason-item:hover{
+  border-color:rgba(255,49,88,.35);
+  background:rgba(255,49,88,.055);
+  transform:translateY(-1px);
+}
+
+#motivos .reason-grid .reason-item > span{
+  flex:0 0 28px;
+  color:#ff3158;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+@media(max-width:700px){
+  #motivos .reason-grid{
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+}
+</style>
+
+
+<style id="premium-exclusive-css">
+.premium-preview{display:none}
+body.premium-mode .premium-preview{display:block}
+body:not(.premium-mode) .premium-preview{display:none !important}
+body.premium-mode > .standard-preview,
+body.premium-mode main > .standard-preview{display:none !important}
+
+/* PREMIUM — colagem cinematográfica */
+.premium-preview{
+  --p-red:#ff3158;
+  --p-soft:#ff7188;
+  --p-paper:#f1ebe5;
+  --p-ink:#28191d;
+  background:#030303;
+  color:#fff;
+}
+.px-hero{
+  min-height:850px;
+  padding:125px 5vw 65px;
+  display:grid;
+  grid-template-columns:minmax(310px,.78fr) minmax(520px,1.22fr);
+  grid-template-rows:1fr auto;
+  gap:25px 55px;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 70% 42%,rgba(110,0,38,.23),transparent 28%),
+    linear-gradient(120deg,#030203 0%,#0c0408 52%,#030203 100%);
+}
+.px-hero::after{
+  content:"";
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 68% 45%,rgba(255,49,88,.08),transparent 22%);
+}
+.px-copy{position:relative;z-index:5;max-width:520px}
+.px-eyebrow{
+  display:block;color:var(--p-soft);font-size:10px;font-weight:800;
+  letter-spacing:5px;text-transform:uppercase;
+}
+.px-copy h1,.px-heading h2,.px-card h3,.px-future h2,.px-surprise h2{
+  font-family:Georgia,"Times New Roman",serif;
+}
+.px-copy h1{
+  margin:18px 0 24px;font-size:clamp(54px,6vw,88px);
+  line-height:.93;letter-spacing:-2px;
+}
+.px-copy h1 em,.px-heading h2 em,.px-card h3 em,.px-future h2 em,.px-surprise h2 em{
+  font-family:"Great Vibes",cursive;color:var(--p-red);font-weight:400;
+}
+.px-copy p{max-width:420px;color:rgba(255,255,255,.72);font-size:17px;line-height:1.7;margin:0 0 28px}
+.px-primary{
+  border:0;border-radius:999px;padding:14px 22px;
+  background:linear-gradient(135deg,#ff3158,#b00035);color:#fff;
+  font-weight:800;cursor:pointer;box-shadow:0 14px 40px rgba(255,49,88,.2)
+}
+.px-mini{margin-top:28px;color:rgba(255,255,255,.35);font-size:9px;letter-spacing:3px;line-height:2}
+
+.px-collage{position:relative;min-height:570px;z-index:4}
+.px-photo{
+  position:absolute;width:max-content;max-width:min(100%,340px);
+  display:flex;flex-direction:column;padding:9px 9px 17px;
+  background:var(--p-paper);color:var(--p-ink);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+}
+.px-photo img{
+  display:block;width:auto !important;height:auto !important;
+  max-width:100% !important;max-height:390px !important;
+  object-fit:contain !important;
+}
+.px-photo figcaption{
+  padding-top:10px;text-align:center;font:23px/1 "Great Vibes",cursive;
+}
+.px-a{left:1%;top:7%;transform:rotate(-5deg);z-index:3}
+.px-b{right:4%;top:2%;transform:rotate(5deg);z-index:2}
+.px-c{left:29%;bottom:0;transform:rotate(-2deg);z-index:5}
+.px-d{right:2%;bottom:8%;transform:rotate(7deg);z-index:4}
+.px-note{
+  position:absolute;z-index:7;padding:12px 16px;
+  background:rgba(8,5,6,.78);color:#f4ece7;
+  border:1px solid rgba(255,255,255,.12);
+  font:24px/1 "Great Vibes",cursive;box-shadow:0 18px 38px rgba(0,0,0,.36)
+}
+.px-note-a{right:21%;top:26%;transform:rotate(-3deg)}
+.px-note-b{right:-2%;bottom:1%;transform:rotate(4deg);max-width:210px}
+
+.px-name{grid-column:1/-1;position:relative;z-index:5;text-align:center}
+.px-name>span{display:block;color:rgba(255,255,255,.42);font-size:9px;letter-spacing:4px;margin-bottom:9px}
+.px-name strong{font-size:clamp(36px,4vw,58px);font-weight:600}
+.px-name strong em{font-family:"Great Vibes",cursive;color:var(--p-red);font-weight:400}
+.px-date{display:flex;justify-content:center;align-items:center;gap:13px;margin:12px auto 0;width:max-content;color:rgba(255,255,255,.42);font-size:9px;letter-spacing:3px}
+.px-date::before,.px-date::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,49,88,.8))}
+.px-date::after{background:linear-gradient(90deg,rgba(255,49,88,.8),transparent)}
+
+.px-stats{
+  width:min(1090px,92vw);margin:-17px auto 0;position:relative;z-index:9;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid rgba(255,49,88,.2);border-radius:22px;
+  background:rgba(14,7,10,.9);box-shadow:0 22px 65px rgba(0,0,0,.42);
+  overflow:hidden
+}
+.px-stats>div{min-height:90px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;border-right:1px solid rgba(255,255,255,.07)}
+.px-stats>div:last-child{border-right:0}
+.px-stats b{font-size:26px;color:var(--p-soft)}
+.px-stats span{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.42)}
+
+.px-section{padding:145px 5vw 140px;background:radial-gradient(circle at 50% 17%,rgba(255,49,88,.075),transparent 28%),#030303}
+.px-heading{text-align:center;max-width:950px;margin:0 auto}
+.px-heading h2{margin:18px 0 17px;font-size:clamp(46px,6vw,78px);line-height:1;letter-spacing:-2px}
+.px-heading p{max-width:700px;margin:0 auto;color:rgba(255,255,255,.45);line-height:1.75}
+
+.px-story-wall,.px-memory-wall{width:min(1120px,94vw);position:relative;margin:50px auto 0}
+.px-story-wall{min-height:690px}
+.px-story-card{
+  position:absolute;left:35%;top:29%;z-index:5;width:min(390px,37%);
+  padding:30px 28px;border:1px solid rgba(255,49,88,.18);border-radius:22px;
+  background:rgba(8,5,6,.86);box-shadow:0 25px 80px rgba(0,0,0,.45)
+}
+.px-story-card h3{margin:11px 0 13px;font-size:29px;line-height:1.1}
+.px-story-card p{color:rgba(255,255,255,.63);line-height:1.78;white-space:pre-wrap}
+.px-story-main{left:7%;top:6%;transform:rotate(-4deg);z-index:3}
+.px-story-side-a{right:7%;top:12%;transform:rotate(5deg);z-index:2}
+.px-story-side-b{right:25%;bottom:1%;transform:rotate(-5deg);z-index:4}
+
+.px-memory-wall{min-height:620px}
+.px-memory-1{left:2%;top:8%;transform:rotate(-5deg);z-index:2}
+.px-memory-2{left:23%;top:1%;transform:rotate(3deg);z-index:4}
+.px-memory-3{left:43%;top:11%;transform:rotate(-2deg);z-index:5}
+.px-memory-4{right:20%;top:0;transform:rotate(5deg);z-index:3}
+.px-memory-5{right:0;top:13%;transform:rotate(-4deg);z-index:2}
+.px-memory-wall .px-photo{max-width:295px}
+
+.px-reason-stage{width:min(1040px,94vw);margin:48px auto 20px;display:grid;grid-template-columns:68px minmax(0,1fr) 68px;gap:18px;align-items:center}
+.px-reason-card{
+  min-height:178px;padding:36px 42px;display:flex;justify-content:center;align-items:center;gap:18px;
+  border:1px solid rgba(255,49,88,.21);border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,49,88,.08),rgba(255,255,255,.025));
+  box-shadow:0 30px 85px rgba(0,0,0,.38)
+}
+.px-reason-card>span{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:var(--p-red);background:rgba(255,49,88,.11)}
+.px-reason-card p{margin:0;text-align:center;font-size:clamp(24px,3vw,36px);line-height:1.25}
+.px-arrow{width:55px;height:55px;border-radius:50%;border:1px solid rgba(255,49,88,.42);background:rgba(255,49,88,.07);color:#ff5f7b;font-size:40px;cursor:pointer}
+.px-counter{display:block;margin-top:13px;text-align:center;color:rgba(255,255,255,.36);font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.px-reason-grid{width:min(1000px,94vw);margin:45px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.px-reason-item{min-height:53px;display:flex;align-items:center;gap:13px;padding:14px 16px;border:1px solid rgba(255,49,88,.12);border-radius:14px;background:rgba(255,255,255,.025);color:rgba(255,255,255,.72);font-size:12px;line-height:1.45}
+.px-reason-item b{flex:0 0 28px;color:var(--p-red);font-size:10px;letter-spacing:1px}
+
+.px-letter{text-align:center}
+.px-envelope{width:min(390px,88vw);height:245px;margin:55px auto 24px;position:relative;border:0;border-radius:18px;background:linear-gradient(145deg,#231015,#10080b);box-shadow:0 25px 70px rgba(0,0,0,.44);cursor:pointer;color:#fff}
+.px-envelope-flap{position:absolute;left:0;right:0;top:0;width:100%;height:52%;background:linear-gradient(145deg,#3a1720,#1a090e);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:18px 18px 0 0}
+.px-envelope-seal{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--p-red);box-shadow:0 0 35px rgba(255,49,88,.25);z-index:3}
+.px-envelope>span{position:absolute;left:0;right:0;bottom:25px;z-index:4;color:rgba(255,255,255,.72);font-size:11px;letter-spacing:1px}
+.px-letter-paper{width:min(700px,92vw);margin:0 auto;padding:35px 38px;border-radius:16px;background:#f2e9df;color:#2c1a1f;text-align:left;display:none}
+.px-letter-paper.open{display:block}
+.px-letter-paper>span{font:23px "Great Vibes",cursive}
+.px-letter-paper h3{margin:12px 0 18px;font-size:38px}
+.px-letter-paper>div{line-height:1.9;white-space:pre-wrap}
+.px-signature{margin-top:25px;font:28px "Great Vibes",cursive;color:#9e3048;white-space:pre-wrap}
+
+.px-future{padding:120px 5vw;text-align:center;background:linear-gradient(180deg,#050303,#0a0306)}
+.px-future-grid{width:min(850px,92vw);margin:42px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.px-future-grid span{padding:9px 15px;border:1px solid rgba(255,49,88,.16);border-radius:999px;color:rgba(255,255,255,.54);font-size:10px;letter-spacing:1px}
+
+.px-surprise{min-height:620px;padding:145px 5vw;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 42%,rgba(255,49,88,.16),transparent 25%),#030303}
+.px-surprise h2{margin:18px 0 25px;font-size:clamp(46px,6vw,76px);line-height:1}
+.px-big-heart{font-size:84px;color:var(--p-red);text-shadow:0 0 45px rgba(255,49,88,.34)}
+.px-surprise-after[hidden]{display:none}
+.px-surprise-after>span{color:rgba(255,255,255,.42);font-size:9px;letter-spacing:5px}
+.px-surprise-after p{color:rgba(255,255,255,.65)}
+
+.px-features{padding:120px 5vw;background:#050304}
+.px-feature-copy{max-width:820px;margin:0 auto 50px;text-align:center}
+.px-feature-copy h2{margin:17px 0;font-size:clamp(44px,5vw,66px);line-height:1}
+.px-feature-copy p{max-width:650px;margin:0 auto;color:rgba(255,255,255,.48);line-height:1.7}
+.px-feature-grid{width:min(1120px,94vw);margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.px-feature-grid article{min-height:180px;padding:24px 20px;border:1px solid rgba(255,49,88,.13);border-radius:18px;background:rgba(255,255,255,.018)}
+.px-feature-grid b{color:var(--p-red);font-size:25px}
+.px-feature-grid h3{margin:17px 0 8px;font-size:15px}
+.px-feature-grid p{margin:0;color:rgba(255,255,255,.44);font-size:11px;line-height:1.6}
+
+.px-checkout{width:min(1120px,92vw);margin:25px auto 80px;padding:35px 34px;display:grid;grid-template-columns:1fr auto;gap:35px;align-items:center;border:1px solid rgba(255,49,88,.26);border-radius:24px;background:linear-gradient(115deg,rgba(29,7,13,.95),rgba(7,4,5,.96));box-shadow:0 28px 75px rgba(0,0,0,.42)}
+.px-checkout h2{margin:10px 0 12px;font-size:clamp(30px,4vw,47px);line-height:1.02}
+.px-checkout h2 em{font:400 1.05em "Great Vibes",cursive;color:var(--p-red)}
+.px-checkout p{margin:0;color:rgba(255,255,255,.48);line-height:1.6}
+.px-checkout-action{text-align:center;min-width:250px}
+.px-checkout-action strong{display:block;font-size:38px;margin-bottom:13px}
+.px-checkout-action button{width:100%;border:0;border-radius:999px;padding:15px 20px;background:linear-gradient(135deg,#ff3158,#b00035);color:#fff;font-weight:800;cursor:pointer}
+.px-checkout-action small{display:block;margin-top:11px;color:rgba(255,255,255,.32);font-size:9px}
+
+@media(max-width:1000px){
+  .px-hero{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .px-copy{text-align:center;margin:0 auto}
+  .px-copy p{margin-left:auto;margin-right:auto}
+  .px-collage{width:min(700px,94vw);margin:0 auto}
+  .px-story-card{left:50%;top:42%;transform:translateX(-50%);width:min(520px,82vw)}
+  .px-story-wall{min-height:760px}
+  .px-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .px-hero{padding:105px 20px 60px}
+  .px-copy h1{font-size:54px}
+  .px-collage{min-height:460px}
+  .px-photo{max-width:215px;padding:7px 7px 12px}
+  .px-photo img{max-height:235px !important}
+  .px-photo figcaption{font-size:18px}
+  .px-a{left:0;top:3%}.px-b{right:0;top:0}.px-c{left:22%;bottom:0}.px-d{right:0;bottom:8%}
+  .px-note{display:none}
+  .px-stats{grid-template-columns:1fr}.px-stats>div{border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}
+  .px-stats>div:last-child{border-bottom:0}
+  .px-section{padding:110px 20px}
+  .px-story-wall{min-height:670px}
+  .px-story-main{left:0;top:2%}.px-story-side-a{right:0;top:7%}.px-story-side-b{right:7%;bottom:1%}
+  .px-story-card{top:34%;width:88%;padding:24px 20px}
+  .px-memory-wall{min-height:930px}
+  .px-memory-wall .px-photo{max-width:190px}
+  .px-memory-1{left:0;top:0}.px-memory-2{right:0;left:auto;top:3%}.px-memory-3{left:20%;top:28%}.px-memory-4{right:0;top:49%}.px-memory-5{left:3%;top:72%;right:auto}
+  .px-reason-stage{grid-template-columns:1fr}.px-arrow{display:none}
+  .px-reason-card{min-height:145px;padding:26px 18px}.px-reason-card p{font-size:22px}
+  .px-reason-grid{grid-template-columns:1fr}
+  .px-feature-grid{grid-template-columns:1fr}
+  .px-checkout{grid-template-columns:1fr;text-align:center;padding:27px 20px}.px-checkout-action{min-width:0}
+}
+</style>
+
+
+<style id="standard-photo-date-fix">
+/* ESSENCIAL + ROMÂNTICO:
+   a foto é enquadrada inteira, sem crop/corte.
+   O Premium mantém o layout próprio. */
+body.preview-mode:not(.premium-mode) .hero-photo{
+  width:min(380px,86vw) !important;
+  aspect-ratio:auto !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  padding:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+}
+
+body.preview-mode:not(.premium-mode) .hero-photo img{
+  width:100% !important;
+  height:auto !important;
+  max-width:none !important;
+  max-height:580px !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+  transform:none !important;
+}
+
+/* A data sempre ocupa um espaço visível e legível nos planos básicos. */
+body.preview-mode:not(.premium-mode) .preview-date{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:14px !important;
+  min-height:18px !important;
+  margin:14px auto 0 !important;
+  padding:6px 12px !important;
+  color:rgba(255,255,255,.62) !important;
+  font-size:10px !important;
+  font-weight:700 !important;
+  letter-spacing:2.5px !important;
+  line-height:1 !important;
+  text-align:center !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+
+body.preview-mode:not(.premium-mode) .preview-date::before,
+body.preview-mode:not(.premium-mode) .preview-date::after{
+  content:"" !important;
+  width:25px !important;
+  height:1px !important;
+  flex:0 0 25px !important;
+  background:linear-gradient(90deg,transparent,rgba(255,49,88,.78)) !important;
+}
+
+body.preview-mode:not(.premium-mode) .preview-date::after{
+  background:linear-gradient(90deg,rgba(255,49,88,.78),transparent) !important;
+}
+
+@media(max-width:600px){
+  body.preview-mode:not(.premium-mode) .hero-photo{
+    width:min(335px,88vw) !important;
+  }
+
+  body.preview-mode:not(.premium-mode) .hero-photo img{
+    width:100% !important;
+    max-height:500px !important;
+  }
+  body.preview-mode:not(.premium-mode) .preview-date{
+    gap:8px !important;
+    font-size:8px !important;
+    letter-spacing:2px !important;
+  }
+  body.preview-mode:not(.premium-mode) .preview-date::before,
+  body.preview-mode:not(.premium-mode) .preview-date::after{
+    width:16px !important;
+    flex-basis:16px !important;
+  }
+}
+</style>
+
+
+<style id="romantic-functions-fix">
+/* CORREÇÃO — PLANO ROMÂNTICO
+   Os recursos ficam realmente visíveis e interativos na prévia. */
+
+/* História não pode ficar vazia quando ainda não existe texto/foto. */
+body.preview-mode:not(.premium-mode) #storySection{
+  min-height:150px !important;
+  display:block !important;
+}
+body.preview-mode:not(.premium-mode) #storySection .timeline-item{
+  opacity:1 !important;
+  filter:none !important;
+}
+
+/* Coração de fotos: placeholders elegantes até o cliente enviar a foto. */
+body.preview-mode:not(.premium-mode) #momentsSection .heart-photo{
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255,49,88,.28), rgba(255,49,88,.04) 48%, rgba(255,255,255,.025) 49%, rgba(0,0,0,0) 70%),
+    #16070c !important;
+  border:1px solid rgba(255,49,88,.20);
+  display:grid;
+  place-items:center;
+}
+body.preview-mode:not(.premium-mode) #momentsSection .heart-photo::after{
+  content:"♥";
+  color:rgba(255,79,112,.55);
+  font-size:28px;
+  text-shadow:0 0 25px rgba(255,49,88,.35);
+}
+body.preview-mode:not(.premium-mode) #momentsSection .heart-photo img{
+  min-width:100%;
+  min-height:100%;
+  object-fit:cover;
+}
+body.preview-mode:not(.premium-mode) #momentsSection .heart-photo img[src=""]{
+  display:none !important;
+}
+
+/* Galeria de momentos */
+body.preview-mode:not(.premium-mode) #photoGridSection .photo-card{
+  min-height:210px;
+  background:
+    radial-gradient(circle, rgba(255,49,88,.18), transparent 58%),
+    #12070b !important;
+  border:1px solid rgba(255,49,88,.18);
+  display:grid;
+  place-items:center;
+}
+body.preview-mode:not(.premium-mode) #photoGridSection .photo-card::after{
+  content:"♥";
+  color:rgba(255,79,112,.45);
+  font-size:32px;
+}
+
+/* A surpresa precisa aparecer na prévia Romântica. */
+body.preview-mode:not(.premium-mode) #surpresa #surpriseBefore{
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:none !important;
+}
+body.preview-mode:not(.premium-mode) #surpresa #surpriseAfter.hidden{
+  display:none !important;
+}
+
+/* Quando o cliente tiver foto, ela continua prevalecendo sobre o placeholder. */
+body.preview-mode:not(.premium-mode) #momentsSection .heart-photo:has(img[src]:not([src=""])){
+  background:#16070c !important;
+}
+body.preview-mode:not(.premium-mode) #photoGridSection .photo-card:has(img[src]:not([src=""])){
+  background:#12070b !important;
+}
+</style>
+
+
+<style id="locked-preview-refinement">
+/* Prévia do Essencial: mostrar o conteúdo real dos recursos bloqueados,
+   com desfoque leve e escurecimento suave, sem esconder a experiência. */
+.preview-lock.is-locked {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 28px !important;
+  border: 1px solid rgba(255,49,88,.20) !important;
+  background: radial-gradient(circle at 50% 35%, rgba(82,8,28,.20), rgba(5,2,5,.92) 72%) !important;
+  box-shadow: inset 0 0 80px rgba(255,49,88,.035), 0 24px 80px rgba(0,0,0,.24) !important;
+}
+
+.preview-lock.is-locked > *:not(.locked-overlay) {
+  opacity: .68 !important;
+  filter: blur(2.4px) !important;
+  transform: scale(.992) !important;
+  transform-origin: center !important;
+}
+
+.preview-lock.is-locked .locked-overlay {
+  display: flex !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 30 !important;
+  padding: 28px !important;
+  background: rgba(4,1,4,.20) !important;
+  backdrop-filter: blur(2.8px) saturate(.82) !important;
+  -webkit-backdrop-filter: blur(2.8px) saturate(.82) !important;
+}
+
+.preview-lock.is-locked .locked-box {
+  width: min(460px, calc(100% - 32px)) !important;
+  min-height: 220px !important;
+  padding: 30px 28px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid rgba(255,49,88,.46) !important;
+  border-radius: 26px !important;
+  background: linear-gradient(145deg, rgba(38,7,15,.91), rgba(10,3,7,.92)) !important;
+  box-shadow: 0 22px 70px rgba(0,0,0,.50), 0 0 50px rgba(255,49,88,.10) !important;
+}
+
+.preview-lock.is-locked .locked-box .lock-icon {
+  width: 58px !important;
+  height: 58px !important;
+  display: grid !important;
+  place-items: center !important;
+  margin-bottom: 14px !important;
+  border: 1px solid rgba(255,49,88,.45) !important;
+  border-radius: 50% !important;
+  background: rgba(255,49,88,.07) !important;
+  font-size: 27px !important;
+}
+
+.preview-lock.is-locked .locked-box strong {
+  font-size: 19px !important;
+  margin-bottom: 8px !important;
+}
+
+.preview-lock.is-locked .locked-box p {
+  max-width: 420px !important;
+  margin: 0 0 18px !important;
+  color: #c3b4b9 !important;
+  line-height: 1.65 !important;
+  font-size: 13px !important;
+}
+
+.preview-lock.is-locked .locked-box button {
+  min-height: 46px !important;
+  padding: 13px 22px !important;
+  border-radius: 999px !important;
+  white-space: normal !important;
+  line-height: 1.25 !important;
+}
+
+/* História: conteúdo de exemplo visível atrás do bloqueio. */
+#storySection {
+  min-height: 500px !important;
+  padding: 48px 58px !important;
+}
+.preview-story-demo {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+}
+.preview-story-card {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 20px;
+  align-items: start;
+  padding: 22px 24px;
+  border: 1px solid rgba(255,49,88,.18);
+  border-radius: 20px;
+  background: rgba(255,255,255,.025);
+  box-shadow: inset 0 0 45px rgba(255,49,88,.025);
+}
+.preview-story-card > span {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255,49,88,.30);
+  color: #ff5574;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.preview-story-card small {
+  color: #ff5574;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+.preview-story-card h3 {
+  margin: 7px 0 6px;
+  font-size: 20px;
+}
+.preview-story-card p {
+  margin: 0;
+  color: #9c8e93;
+  line-height: 1.65;
+  font-size: 12px;
+}
+
+/* Motivos: mostrar parte real da experiência por trás do bloqueio. */
+#motivos {
+  min-height: 650px !important;
+}
+#motivos .reason-grid {
+  display: grid !important;
+  max-height: 230px;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+#motivos .reason-grid .reason-item:nth-child(n+7) {
+  display: none !important;
+}
+
+/* Carta: deixar o envelope realmente reconhecível no fundo. */
+#carta {
+  min-height: 560px !important;
+}
+#carta .envelope {
+  transform: scale(1.05);
+  transform-origin: center;
+}
+
+/* Surpresa: mostrar a estrutura da surpresa atrás do bloqueio. */
+#surpresa {
+  min-height: 500px !important;
+}
+
+/* Galeria: manter os espaços das fotos visíveis, sem usar nenhuma foto nova. */
+#photoGridSection {
+  min-height: 430px !important;
+}
+
+@media (max-width: 700px) {
+  .preview-lock.is-locked .locked-overlay {
+    padding: 18px !important;
+  }
+  .preview-lock.is-locked .locked-box {
+    width: min(440px, calc(100% - 12px)) !important;
+    min-height: 205px !important;
+    padding: 25px 19px !important;
+  }
+  #storySection {
+    min-height: 520px !important;
+    padding: 30px 18px !important;
+  }
+  .preview-story-card {
+    grid-template-columns: 42px 1fr;
+    gap: 13px;
+    padding: 17px;
+  }
+  .preview-story-card > span {
+    width: 38px;
+    height: 38px;
+  }
+  .preview-story-card h3 {
+    font-size: 17px;
+  }
+  #motivos { min-height: 590px !important; }
+  #carta { min-height: 500px !important; }
+}
+</style>
+
+
+<style>
+/* Motivos: mostrar apenas um motivo por vez.
+   O botão "Revelar outro motivo" continua trocando o conteúdo. */
+#motivos .reason-grid{
+  display:none !important;
+}
+#motivos #reasonCounter{
+  display:block;
+  margin-top:14px;
+}
+</style>
+
+<style id="hero-photo-complete-fix">
+
+/* Foto principal completa — prévia e site entregue */
+.hero-photo,
+body.preview-mode:not(.premium-mode) .hero-photo {
+  width: min(580px, 92vw) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  margin: 30px auto 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 26px !important;
+  background: #16090d;
+  border: 1px solid rgba(255, 113, 136, .28);
+  box-shadow: 0 22px 65px rgba(0,0,0,.48), 0 0 35px rgba(255,49,88,.08);
+}
+.hero-photo img,
+body.preview-mode:not(.premium-mode) .hero-photo img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: inherit !important;
+  transform: none !important;
+}
+@media(max-width:600px) {
+  .hero-photo,
+  body.preview-mode:not(.premium-mode) .hero-photo {
+    width: min(100%, 92vw) !important;
+    border-radius: 22px !important;
+  }
+}
+</style>
+</head>
+<body class="preview-mode">
+<div id="hearts" aria-hidden="true"></div>
+
+
+<header class="navbar">
+  <a class="logo" href="#inicio">Para o meu amor <span>♡</span></a>
+  <nav>
+    <a href="#inicio">Início</a><a href="#historia">Nossa História</a><a href="#momentos">Momentos</a><a href="#motivos">Motivos</a><a href="#carta">Carta</a><a href="#surpresa">Surpresa</a>
+  </nav>
+  <button class="love-pill" id="lovePill">♥ Eu te amo</button>
+</header>
+
+<main>
+<div class="standard-preview">
+  <section class="hero" id="inicio">
+    <div class="hero-glow"></div>
+    <div class="hero-content hero-data">
+      <span class="eyebrow">PARA O MEU AMOR</span>
+      <h1>Oi, <em id="loveName">meu amor.</em></h1>
+      <p class="preview-message" id="loveMessage">Um cantinho feito especialmente para vocês.</p>
+      <div class="hero-photo empty" id="heroPhoto"><span>♥</span></div>
+      <div class="preview-date" id="loveDate"></div>
+      <button class="primary-btn" id="openMusic">Entrar no nosso mundo ♥</button>
+      <div class="scroll-hint"><i></i>deslize</div>
+    </div>
+  </section>
+
+  <div class="demo-note"><strong>Prévia interativa</strong><span> • Recursos liberados de acordo com o plano escolhido.</span></div>
+
+  <section class="section" id="historia">
+    <div class="section-heading reveal"><span class="eyebrow">NOSSA HISTÓRIA</span><h2>Como tudo <em>começou.</em></h2><p>Uma história feita de pequenos momentos que se tornaram algo enorme.</p></div>
+    <div class="timeline-preview preview-lock" id="storySection">
+      <div class="preview-story-demo" aria-hidden="true">
+        <article class="preview-story-card">
+          <span>01</span>
+          <div><small>O COMEÇO</small><h3>Quando tudo começou</h3><p>Um primeiro encontro, uma conversa especial e uma história começando a nascer.</p></div>
+        </article>
+        <article class="preview-story-card">
+          <span>02</span>
+          <div><small>OS MOMENTOS</small><h3>Pequenas lembranças</h3><p>Risadas, abraços, passeios e todos aqueles momentos que ficaram na memória.</p></div>
+        </article>
+        <article class="preview-story-card">
+          <span>03</span>
+          <div><small>CONTINUAÇÃO</small><h3>E ainda tem muito pela frente</h3><p>Uma história feita para continuar sendo escrita por vocês.</p></div>
+        </article>
+      </div>
+      <div class="locked-overlay"><div class="locked-box"><div class="lock-icon">🔒</div><strong>Nossa História</strong><p>Esse recurso faz parte do plano Romântico.</p><button data-upgrade="romantico">Conhecer Romântico — R$ 39,90</button></div></div>
+    </div>
+  </section>
+
+  <section class="heart-section" id="momentos">
+    <div class="section-heading reveal"><span class="eyebrow">MOMENTOS</span><h2>Um pedacinho de <em>vocês.</em></h2><p>As fotos de vocês formando um coração interativo.</p></div>
+    <div class="heart-gallery preview-lock" id="momentsSection">
+      <div class="heart-photo p1"><img id="heartPhoto1" alt="Foto do casal"></div><div class="heart-photo p2"><img id="heartPhoto2" alt="Foto do casal"></div><div class="heart-photo p3"><img id="heartPhoto3" alt="Foto do casal"></div><div class="heart-photo p4"><img id="heartPhoto4" alt="Foto do casal"></div><div class="heart-photo p5"><img id="heartPhoto5" alt="Foto do casal"></div><div class="heart-photo p6"><img id="heartPhoto6" alt="Foto do casal"></div><div class="heart-photo p7"><img id="heartPhoto7" alt="Foto do casal"></div><div class="heart-photo p8"><img id="heartPhoto8" alt="Foto do casal"></div>
+      <div class="heart-center"><strong id="heartName">Vocês</strong><small>para sempre</small><span>♥</span></div>
+      <div class="locked-overlay"><div class="locked-box"><div class="lock-icon">🔒</div><strong>Coração com fotos</strong><p>O coração de fotos faz parte do plano Romântico.</p><button data-upgrade="romantico">Conhecer Romântico — R$ 39,90</button></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="momentos-grid">
+    <div class="section-heading reveal"><span class="eyebrow">FOTOS</span><h2>Momentos que <em>ficam.</em></h2></div>
+    <div class="preview-photo-grid preview-lock" id="photoGridSection">
+      <div class="photo-card"><img id="gridPhoto1" alt="Momento"></div><div class="photo-card"><img id="gridPhoto2" alt="Momento"></div><div class="photo-card"><img id="gridPhoto3" alt="Momento"></div>
+      <div class="locked-overlay"><div class="locked-box"><div class="lock-icon">🔒</div><strong>Galeria completa</strong><p>As opções completas de fotos fazem parte dos planos Romântico e Premium.</p><button data-upgrade="romantico">Ver plano Romântico</button></div></div>
+    </div>
+  </section>
+
+  <section class="reasons-section preview-lock" id="motivos">
+    <div class="locked-overlay"><div class="locked-box"><div class="lock-icon">🔒</div><strong>100 Motivos</strong><p>Os 100 motivos fazem parte do plano Romântico.</p><button data-upgrade="romantico">Desbloquear no Romântico — R$ 39,90</button></div></div>
+    <span class="eyebrow">MOTIVOS PARA TE AMAR</span>
+    <h2>Por que eu <em>te amo?</em></h2>
+    <div class="reason-card">
+      <span>♥</span>
+      <p id="reasonText">Seu sorriso.</p>
+    </div>
+    <button class="primary-btn" id="nextReason">Revelar outro motivo ♥</button>
+    <small id="reasonCounter">Motivo 1 de 1</small>
+    
+  </section>
+
+  <section class="letter-section preview-lock" id="carta">
+    <div class="locked-overlay"><div class="locked-box"><div class="lock-icon">🔒</div><strong>Carta interativa</strong><p>A carta interativa faz parte do plano Romântico.</p><button data-upgrade="romantico">Conhecer Romântico — R$ 39,90</button></div></div>
+    <div class="section-heading reveal"><span class="eyebrow">UMA CARTA</span><h2>Algumas coisas precisam ser <em>ditas.</em></h2></div>
+    <button class="envelope" id="envelope" aria-label="Abrir carta"><div class="flap"></div><div class="seal">♥</div><span>Clique para abrir</span></button>
+    <div class="letter-paper" id="letterPaper" aria-hidden="true"><span>Para você, meu amor.</span><h3>Eu te amo.</h3><div class="letter-content" id="letterText"></div><p class="signature" id="letterSignature"></p></div>
+  </section>
+
+  <section class="future-section"><div class="future-content reveal"><span class="eyebrow">AINDA TEM MUITO PELA FRENTE</span><h2>E isso é apenas <em>o começo.</em></h2><div class="future-grid"><span>Mais viagens.</span><span>Mais risadas.</span><span>Mais abraços.</span><span>Mais histórias.</span><span>Mais sonhos.</span><span>Mais nós.</span></div></div></section>
+
+  <section class="surprise-section preview-lock" id="surpresa">
+    <div class="locked-overlay"><div class="locked-box"><div class="lock-icon">🔒</div><strong>Surpresa final</strong><p>A surpresa final faz parte do plano Romântico.</p><button data-upgrade="romantico">Desbloquear no Romântico — R$ 39,90</button></div></div>
+    <div id="surpriseBefore" class="reveal"><span class="eyebrow">AINDA TEM UMA COISA...</span><h2>Tenho uma última <em>surpresa.</em></h2><button class="primary-btn" id="surpriseButton">Abrir surpresa ♥</button></div>
+    <div id="surpriseAfter" class="final-message hidden"><div class="big-heart">♥</div><span>PARA SEMPRE</span><h2>Eu escolheria você<br><em>em todas as vidas.</em></h2><p id="surpriseText">Te amo. ❤️</p></div>
+  </section>
+
+  <section class="checkout-final" id="checkout"><span class="eyebrow">GOSTOU DA PRÉVIA?</span><h2>Agora transforme isso em<br><em>um site de vocês.</em></h2><p id="checkoutDescription">Desbloqueie o conteúdo do plano escolhido e receba seu link exclusivo depois do pagamento.</p><button id="checkoutButtonFinal">Continuar para pagamento ❤️</button><small id="checkoutPrice">Pagamento seguro • Link exclusivo</small></section>
+
+</div>
+
+<section class="premium-preview" id="premiumPreview">
+  <section class="px-hero" id="premium-inicio">
+    <div class="px-copy">
+      <span class="px-eyebrow">NOSSA HISTÓRIA</span>
+      <h1>Feita de momentos <em>reais.</em></h1>
+      <p id="premiumMessage">Você transforma o comum em algo extraordinário.</p>
+      <button class="px-primary" id="premiumOpenMusic">Começar nossa história ♥</button>
+      <div class="px-mini">CADA FOTO, UM SENTIMENTO.<br>CADA MOMENTO, UM MOTIVO.</div>
+    </div>
+
+    <div class="px-collage">
+      <figure class="px-photo px-a"><img id="premiumPhoto1" alt="Foto de vocês"><figcaption>Meu lugar favorito é com você. ♥</figcaption></figure>
+      <figure class="px-photo px-b"><img id="premiumPhoto2" alt="Foto de vocês"></figure>
+      <figure class="px-photo px-c"><img id="premiumPhoto3" alt="Foto de vocês"><figcaption>Eu escolho você, todos os dias. ♥</figcaption></figure>
+      <figure class="px-photo px-d"><img id="premiumPhoto4" alt="Foto de vocês"></figure>
+      <div class="px-note px-note-a">Contigo,<br>tudo faz sentido.</div>
+      <div class="px-note px-note-b">Você é a melhor parte da minha vida. ♡</div>
+    </div>
+
+    <div class="px-name">
+      <span>PARA O MEU AMOR</span>
+      <strong>Oi, <em id="premiumName">meu amor.</em></strong>
+      <div class="px-date" id="premiumDate"></div>
+    </div>
+  </section>
+
+  <section class="px-stats">
+    <div><b id="premiumDays">+365</b><span>dias de história</span></div>
+    <div><b>100</b><span>motivos para te amar</span></div>
+    <div><b>∞</b><span>momentos ao seu lado</span></div>
+  </section>
+
+  <section class="px-section" id="premium-historia">
+    <div class="px-heading">
+      <span class="px-eyebrow">NOSSA HISTÓRIA</span>
+      <h2>Como tudo <em>começou.</em></h2>
+      <p>Uma história feita de pequenos momentos que se tornaram algo enorme.</p>
+    </div>
+    <div class="px-story-wall">
+      <figure class="px-photo px-story-main"><img id="premiumStory1" alt="Momento de vocês"></figure>
+      <figure class="px-photo px-story-side-a"><img id="premiumStory2" alt="Momento de vocês"></figure>
+      <figure class="px-photo px-story-side-b"><img id="premiumStory3" alt="Momento de vocês"></figure>
+      <div class="px-story-card">
+        <span class="px-eyebrow">O COMEÇO DE VOCÊS</span>
+        <h3>Uma história que merece ser <em>lembrada.</em></h3>
+        <p id="premiumStory">Conte aqui a história de vocês.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-section" id="premium-momentos">
+    <div class="px-heading">
+      <span class="px-eyebrow">NOSSOS MOMENTOS</span>
+      <h2>Cada foto, uma <em>lembrança.</em></h2>
+      <p>Recortes e molduras que preservam a proporção da foto.</p>
+    </div>
+    <div class="px-memory-wall">
+      <figure class="px-photo px-memory-1"><img id="premiumMemory1" alt="Momento"><figcaption>Juntos sempre ♥</figcaption></figure>
+      <figure class="px-photo px-memory-2"><img id="premiumMemory2" alt="Momento"></figure>
+      <figure class="px-photo px-memory-3"><img id="premiumMemory3" alt="Momento"><figcaption>Você e eu ♥</figcaption></figure>
+      <figure class="px-photo px-memory-4"><img id="premiumMemory4" alt="Momento"></figure>
+      <figure class="px-photo px-memory-5"><img id="premiumMemory5" alt="Momento"><figcaption>Para sempre nós ♥</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="px-section" id="premium-motivos">
+    <div class="px-heading">
+      <span class="px-eyebrow">MOTIVOS PARA TE AMAR</span>
+      <h2>Por que eu <em>te amo?</em></h2>
+    </div>
+    <div class="px-reason-stage">
+      <button class="px-arrow" id="premiumPrevReason" type="button">‹</button>
+      <div class="px-reason-card"><span>♥</span><p id="premiumReasonText">Seu sorriso.</p></div>
+      <button class="px-arrow" id="premiumNextReason" type="button">›</button>
+    </div>
+    <div style="text-align:center">
+      <button class="px-primary" id="premiumRevealReason" type="button">Revelar outro motivo ♥</button>
+      <small class="px-counter" id="premiumReasonCounter">Motivo 1 de 100</small>
+    </div>
+  </section>
+
+  <section class="px-section px-letter" id="premium-carta">
+    <div class="px-heading">
+      <span class="px-eyebrow">UMA CARTA</span>
+      <h2>Algumas coisas precisam ser <em>ditas.</em></h2>
+    </div>
+    <button class="px-envelope" id="premiumEnvelope" type="button">
+      <div class="px-envelope-flap"></div><div class="px-envelope-seal">♥</div><span>Abra nossa carta</span>
+    </button>
+    <div class="px-letter-paper" id="premiumLetterPaper">
+      <span>Para você, meu amor.</span>
+      <h3>Eu te amo.</h3>
+      <div id="premiumLetter"></div>
+      <p class="px-signature" id="premiumSignature"></p>
+    </div>
+  </section>
+
+  <section class="px-future">
+    <div class="px-heading">
+      <span class="px-eyebrow">AINDA TEM MUITO PELA FRENTE</span>
+      <h2>E isso é apenas <em>o começo.</em></h2>
+      <div class="px-future-grid">
+        <span>Mais viagens.</span><span>Mais risadas.</span><span>Mais abraços.</span>
+        <span>Mais histórias.</span><span>Mais sonhos.</span><span>Mais nós.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-surprise" id="premium-surpresa">
+    <div id="premiumSurpriseBefore">
+      <span class="px-eyebrow">AINDA TEM UMA COISA...</span>
+      <h2>Tenho uma última <em>surpresa.</em></h2>
+      <button class="px-primary" id="premiumSurpriseButton">Abrir surpresa ♥</button>
+    </div>
+    <div id="premiumSurpriseAfter" class="px-surprise-after" hidden>
+      <div class="px-big-heart">♥</div><span>PARA SEMPRE</span>
+      <h2>Eu escolheria você<br><em>em todas as vidas.</em></h2>
+      <p id="premiumSurpriseText">Te amo. ❤️</p>
+    </div>
+  </section>
+
+  <section class="px-features">
+    <div class="px-feature-copy">
+      <span class="px-eyebrow">PLANO PREMIUM</span>
+      <h2>Mais que um site.<br><em>Uma memória eterna.</em></h2>
+      <p>Mais temas, mais fotos, mais animações, mais fontes e mais possibilidades para personalizar cada detalhe.</p>
+    </div>
+    <div class="px-feature-grid">
+      <article><b>✦</b><h3>Mais temas visuais</h3><p>Escolha entre diferentes estilos e atmosferas.</p></article>
+      <article><b>▣</b><h3>Mais fotos e vídeos</h3><p>Composições e galerias personalizadas.</p></article>
+      <article><b>♥</b><h3>Mais animações</h3><p>Partículas, corações, transições e efeitos.</p></article>
+      <article><b>Aa</b><h3>Mais fontes</h3><p>Escolha a tipografia que combina com vocês.</p></article>
+      <article><b>◈</b><h3>Mais modelos de páginas</h3><p>Seções e layouts exclusivos.</p></article>
+      <article><b>♫</b><h3>Música personalizada</h3><p>Player e experiência musical mais completa.</p></article>
+      <article><b>⚙</b><h3>Mais personalização</h3><p>Cores, fundo, frases e detalhes únicos.</p></article>
+      <article><b>🎁</b><h3>Surpresa especial</h3><p>Uma experiência final preparada para quem você ama.</p></article>
+    </div>
+  </section>
+
+  <section class="px-checkout" id="premium-checkout">
+    <div>
+      <span class="px-eyebrow">PLANO PREMIUM</span>
+      <h2>Transforme sentimentos em algo <em>inesquecível.</em></h2>
+      <p>Você está na prévia Premium. Continue para liberar o site completo.</p>
+    </div>
+    <div class="px-checkout-action">
+      <strong>R$ 59,90</strong>
+      <button id="premiumCheckoutButton" type="button">Continuar para pagamento ♥</button>
+      <small>Pagamento seguro • Link exclusivo</small>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<footer><strong>Para o meu amor ♥</strong><p>Feito com amor, especialmente para vocês.</p></footer>
+<div class="modal" id="photoModal" aria-hidden="true"><button id="closeModal" aria-label="Fechar">×</button><img id="modalImage" src="" alt="Foto ampliada"></div>
+<div class="preview-toast" id="toast">Feito com amor ❤️</div>
+<button class="music-button" id="musicButton" title="Música">♫</button>
+<audio id="music" loop preload="auto"></audio>
+
+<script>
+(function(){
+  const API_URL="https://amor-em-site-backend.vercel.app";
+  const data=(()=>{try{return JSON.parse(sessionStorage.getItem("amorEmSitePreview")||"null")}catch(e){return null}})();
+  const params=new URLSearchParams(location.search);
+  const paid=params.get("pedido")||params.get("order");
+  if(!data && !paid){ location.href="index.html#planos"; return; }
+  const prices={essencial:"R$ 10,90",romantico:"R$ 39,90",premium:"R$ 59,90"};
+  const names={essencial:"Essencial",romantico:"Romântico",premium:"Premium"};
+  const musicFiles={"Love Me Like You Do":"love-me-like-you-do.mp3","The Reason":"the-reason.mp3","Far Away":"far-away.mp3","A Thousand Years":"a-thousand-years.mp3"};
+  let current={...(data||{})};
+  const rawPlan=current.planKey||current.plan||"romantico";
+  let plan=/premium/i.test(String(rawPlan))?"premium":(/essencial/i.test(String(rawPlan))?"essencial":"romantico");
+  document.body.classList.toggle("premium-mode",plan==="premium");
+
+  // Evita que testes antigos com apenas "e"/"E" apareçam como conteúdo real na prévia.
+  // Textos maiores continuam exatamente como foram preenchidos pelo cliente.
+  const cleanPreviewText=(value,fallback)=>{
+    const text=String(value??"").trim();
+    return (!text || /^[eE]$/.test(text)) ? fallback : text;
+  };
+  current.loveMessage=cleanPreviewText(current.loveMessage,"Um cantinho feito especialmente para vocês.");
+  current.loveStory=cleanPreviewText(current.loveStory,"Uma história feita de pequenos momentos que se tornaram algo enorme.");
+  current.loveSurprise=cleanPreviewText(current.loveSurprise,"Te amo. ❤️");
+  current.loveLetter=cleanPreviewText(current.loveLetter,"Talvez eu não consiga colocar em palavras tudo aquilo que sinto por você.");
+  const $=id=>document.getElementById(id);
+  const set=(id,v)=>{const e=$(id);if(e&&v!==undefined&&v!==null&&String(v).trim())e.textContent=String(v)};
+  const esc=v=>String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[c]));
+  const defaultReasons=["Seu sorriso ilumina meus dias.", "Você me faz sorrir sem perceber.", "Seu jeito único de ser.", "Você me apoia em tudo.", "Você acredita em mim.", "Você torna meus dias mais leves.", "Seu abraço é meu lugar favorito.", "Seu carinho me faz bem.", "Você me entende de um jeito especial.", "Você sabe quando eu preciso de você.", "Seu olhar me encanta.", "Sua voz acalma meu coração.", "Você me faz querer ser melhor.", "Você celebra minhas conquistas.", "Você fica ao meu lado nos momentos difíceis.", "Você transforma momentos simples em lembranças.", "Seu jeito de cuidar de mim.", "Você me faz sentir amado.", "Você respeita quem eu sou.", "Você conhece minhas manias.", "Você ri das minhas besteiras.", "Você torna qualquer lugar especial.", "Você é minha companhia favorita.", "Você me inspira todos os dias.", "Você tem um coração enorme.", "Você se preocupa comigo.", "Você sabe me acalmar.", "Você me dá paz.", "Você me traz felicidade.", "Você faz meu coração acelerar.", "Seu beijo é inesquecível.", "Seu abraço sempre chega na hora certa.", "Você deixa tudo mais bonito.", "Você é especial para mim.", "Você faz parte dos meus melhores momentos.", "Você me dá motivos para agradecer.", "Você torna meus sonhos mais bonitos.", "Você me ensina coisas novas.", "Você me faz enxergar o lado bom.", "Você tem um jeito lindo de amar.", "Você me conhece de verdade.", "Você aceita minhas imperfeições.", "Você não desiste de nós.", "Você acredita no nosso futuro.", "Você faz planos comigo.", "Você me inclui nos seus sonhos.", "Você me faz sentir em casa.", "Você é meu porto seguro.", "Você deixa meus dias mais coloridos.", "Você me dá coragem.", "Você me faz acreditar no amor.", "Você me surpreende nos pequenos detalhes.", "Você lembra das coisas que importam para mim.", "Você sabe arrancar meu sorriso.", "Você torna qualquer conversa especial.", "Você é minha pessoa favorita.", "Você faz o tempo passar rápido.", "Você faz cada momento valer a pena.", "Você me faz querer viver tudo ao seu lado.", "Você é minha melhor escolha.", "Você faz meu coração ficar tranquilo.", "Você me dá segurança.", "Você me trata com carinho.", "Você me olha de um jeito diferente.", "Você me faz sentir importante.", "Você comemora nossas pequenas vitórias.", "Você transforma saudade em vontade de estar perto.", "Você me faz sonhar acordado.", "Você deixa minha vida mais bonita.", "Você é parte da minha felicidade.", "Você me faz querer guardar cada lembrança.", "Você torna nossos momentos inesquecíveis.", "Você me conhece até no silêncio.", "Você entende meus olhares.", "Você sabe quando preciso de um abraço.", "Você me faz rir até nos dias ruins.", "Você nunca deixa faltar carinho.", "Você me lembra que não estou sozinho.", "Você me faz acreditar que vale a pena.", "Você torna o futuro mais bonito.", "Você me dá esperança.", "Você me faz sentir sorte.", "Você é uma das melhores partes da minha vida.", "Você faz meu coração escolher você todos os dias.", "Você me faz querer construir uma vida ao seu lado.", "Você transforma rotina em aventura.", "Você torna nossas conversas especiais.", "Você me faz amar ainda mais cada detalhe.", "Você é linda por dentro e por fora.", "Você tem uma presença que me acalma.", "Você me faz sentir completo.", "Você me ensina o significado de parceria.", "Você está nos meus melhores pensamentos.", "Você é meu sorriso favorito.", "Você faz qualquer dia comum virar especial.", "Você é minha lembrança favorita.", "Você faz meu coração bater mais forte.", "Você é meu motivo para acreditar.", "Você é simplesmente você — e isso já é tudo."];
+  const customReasons=(current.reasons100||"").split(/\\n|\n/).map(x=>x.trim()).filter(x=>x && !/^[eE]$/.test(x)).slice(0,100);
+  const lines=Array.from({length:100},(_,i)=>customReasons[i]||defaultReasons[i]);
+  const romantic=plan!=="essencial";
+
+  set("loveName",current.loveName||"meu amor");
+  set("heartName",current.loveName||"Vocês");
+  set("loveMessage",current.loveMessage);
+  set("musicName",current.loveMusic||"Nossa música");
+  set("loveStory",current.loveStory);
+  const previewDateFallback = current.loveDate || sessionStorage.getItem("amorEmSitePreviewDate") || "";
+  if(previewDateFallback){
+    const d=new Date(previewDateFallback+"T00:00:00");
+    if(!isNaN(d))set("loveDate",d.toLocaleDateString("pt-BR"));
+  }else{
+    set("loveDate","Nossa data especial");
+  }
+  set("surpriseText",current.loveSurprise);
+  set("letterSignature",current.yourName?`Com todo meu amor,\n${current.yourName} ♥`:"Com todo meu amor, ♥");
+
+  const letter=current.loveLetter||"Talvez eu não consiga colocar em palavras tudo aquilo que sinto por você.\n\nMas tentei transformar um pouco desse sentimento em cada detalhe deste pequeno cantinho.\n\nObrigado por fazer parte da minha vida, pelos momentos que vivemos e por todos aqueles que ainda vamos viver.";
+  $("letterText").innerHTML=esc(letter).replace(/\n/g,"<br>");
+
+  const photo=current.photoData||"";
+  if(photo){
+    $("heroPhoto").classList.remove("empty");$("heroPhoto").innerHTML=`<img src="${photo}" alt="Foto de vocês">`;
+    for(let i=1;i<=8;i++)$("heartPhoto"+i).src=photo;
+    for(let i=1;i<=3;i++)$("gridPhoto"+i).src=photo;
+  }
+
+  // Essencial mantém a experiência inicial e deixa os recursos avançados visivelmente bloqueados.
+  const lockIds= ["storySection","momentsSection","photoGridSection","motivos","carta","surpresa"];
+  if(!romantic) lockIds.forEach(id=>$(id)?.classList.add("is-locked"));
+  // No Romântico/Premium, a galeria e os recursos completos ficam ativos.
+
+  set("reasonText",lines[0]);
+  set("reasonCounter",`Motivo 1 de 100`);
+  if($("reasonGrid")) $("reasonGrid").innerHTML="";
+
+  let reasonIndex=0;
+  $("nextReason").onclick=()=>{if(!romantic||!lines.length)return;reasonIndex=(reasonIndex+1)%100;set("reasonText",lines[reasonIndex]);set("reasonCounter",`Motivo ${reasonIndex+1} de 100`)};
+  $("envelope").onclick=()=>{if(!romantic)return;$("envelope").classList.toggle("opened");$("letterPaper").classList.toggle("open")};
+  $("surpriseButton").onclick=()=>{if(!romantic)return;$("surpriseBefore").style.display="none";$("surpriseAfter").classList.remove("hidden");burst(28)};
+
+  // Áudio da prévia: respeita a escolha, tenta autoplay e oferece ação visível
+  // quando o navegador exige um toque/clique para permitir som.
+  const audio=$("music");
+  const musicAliases={
+    "nossa-musica":"love-me-like-you-do.mp3",
+    "piano-romantico":"the-reason.mp3",
+    "romantica":"love-me-like-you-do.mp3",
+    "amor-acustico":"far-away.mp3",
+    "noite-de-amor":"a-thousand-years.mp3",
+    "especial-premium":"a-thousand-years.mp3"
+  };
+  const musicFile=musicFiles[current.loveMusic]||musicAliases[current.loveMusic]||"";
+  if(musicFile){audio.src=musicFile;audio.load();}
+
+  // A música começa somente após o clique do visitante em "Entrar no nosso mundo".
+  // Não criar botão grande flutuante; o ícone pequeno permanece para pausar/retomar.
+  async function playMusic(){
+    if(!musicFile){console.warn("Nenhuma música selecionada para esta prévia.");return false;}
+    try{
+      await audio.play();
+      $("musicButton").textContent="❚❚";
+      return true;
+    }catch(error){
+      $("musicButton").textContent="♫";
+      console.warn("Não foi possível reproduzir a música:",error);
+      return false;
+    }
+  }
+  audio.addEventListener("play",()=>{$("musicButton").textContent="❚❚";});
+  audio.addEventListener("pause",()=>{$("musicButton").textContent="♫";});
+  audio.addEventListener("error",()=>{console.warn("Erro ao carregar MP3:",audio.currentSrc);});
+  sessionStorage.removeItem("amorEmSiteAutoplayMusic");
+  $("openMusic").onclick=()=>{
+    // Chamar play() imediatamente dentro do gesto do usuário, sem aguardar scroll/animação.
+    void playMusic();
+    $("inicio").scrollIntoView({behavior:"smooth"});
+  };
+  $("musicButton").onclick=()=>{
+    if(!musicFile)return;
+    if(audio.paused)void playMusic();
+    else{audio.pause();$("musicButton").textContent="♫";}
+  };
+
+  document.querySelectorAll("[data-upgrade]").forEach(btn=>btn.onclick=()=>$("checkout").scrollIntoView({behavior:"smooth"}));
+  $("lovePill").onclick=()=>{const t=$("toast");t.textContent="Feito com amor ❤️";t.classList.add("show");burst(10);setTimeout(()=>t.classList.remove("show"),1800)};
+
+  $("checkoutDescription").textContent=`Você está testando o plano ${names[plan]||"Romântico"}. Continue para o pagamento e libere o site completo por ${prices[plan]||"R$ 39,90"}.`;
+  $("checkoutPrice").textContent=`Pagamento seguro • ${prices[plan]||"R$ 39,90"} • Link exclusivo`;
+  $("checkoutButtonFinal").onclick=async()=>{
+    if(!data){location.href="index.html#planos";return}
+    const b=$("checkoutButtonFinal");b.disabled=true;b.textContent="Preparando pagamento...";
+    try{
+      const payload={plan:data.plan,customer:{loveName:data.loveName||"",yourName:data.yourName||"",loveMessage:data.loveMessage||"",loveDate:data.loveDate||"",loveMusic:data.loveMusic||"",loveStory:data.loveStory||"",reason1:lines[0]||"",reason2:lines[1]||"",reason3:lines[2]||"",reasons100:data.reasons100||"",loveLetter:data.loveLetter||"",loveSurprise:data.loveSurprise||"",photoData:data.photoData||"",customization:data.customization||{}}};
+      const r=await fetch(`${API_URL}/api/create-checkout`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const result=await r.json().catch(()=>({}));
+      if(!r.ok||!result.link)throw new Error(result.error||result.message||"Não foi possível criar o pagamento.");location.href=result.link;
+    }catch(e){alert(e.message||"Não foi possível iniciar o pagamento.");b.disabled=false;b.textContent="Continuar para pagamento ❤️"}
+  };
+
+  function burst(n){for(let i=0;i<n;i++){const h=document.createElement("span");h.textContent="♥";h.className="floating-heart";h.style.left=`${Math.random()*100}%`;h.style.fontSize=`${12+Math.random()*22}px`;h.style.animationDuration=`${3+Math.random()*5}s`;$("hearts").appendChild(h);setTimeout(()=>h.remove(),9000)}}
+  setInterval(()=>burst(1),2200);
+  const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")}),{threshold:.12});document.querySelectorAll(".reveal").forEach(e=>observer.observe(e));
+
+  // Modal de fotos
+  const modal=$("photoModal"),modalImage=$("modalImage");document.querySelectorAll(".heart-photo img,.photo-card img").forEach(img=>img.onclick=()=>{if(!img.src)return;modalImage.src=img.src;modal.classList.add("open")});$("closeModal").onclick=()=>modal.classList.remove("open");modal.onclick=e=>{if(e.target===modal)modal.classList.remove("open")};
+
+  // Se veio de um pedido pago, carrega os dados reais e transforma a página em site final.
+  if(paid){
+    (async()=>{try{const q=params.get("pedido")?`?pedido=${encodeURIComponent(params.get("pedido"))}`:`?order=${encodeURIComponent(params.get("order"))}`;const r=await fetch(`${API_URL}/api/get-order${q}`,{cache:"no-store"});const j=await r.json();if(j.ok&&j.order){const o=j.order;set("loveName",o.love_name||"meu amor");set("loveMessage",o.love_message||"");set("loveStory",o.love_story||"");set("reasonText",o.reason_1||"");}}catch(e){console.error(e)}})();
+  }
+
+  // Premium: conteúdo e interações do modelo exclusivo.
+  set("premiumName",current.loveName||"meu amor.");
+  set("premiumMessage",current.loveMessage||"Você transforma o comum em algo extraordinário.");
+  set("premiumStory",current.loveStory);
+  set("premiumSurpriseText",current.loveSurprise);
+
+  if(current.loveDate){
+    const premiumDateObj=new Date(current.loveDate+"T00:00:00");
+    if(!isNaN(premiumDateObj)){
+      set("premiumDate",premiumDateObj.toLocaleDateString("pt-BR"));
+      set("premiumDays","+"+Math.max(1,Math.floor((Date.now()-premiumDateObj.getTime())/86400000)+1));
+    }
+  }
+
+  if(photo){
+    ["premiumPhoto1","premiumPhoto2","premiumPhoto3","premiumPhoto4","premiumStory1","premiumStory2","premiumStory3","premiumMemory1","premiumMemory2","premiumMemory3","premiumMemory4","premiumMemory5"]
+      .forEach(id=>{const e=$(id);if(e)e.src=photo});
+  }
+
+  $("premiumLetter").innerHTML=esc(letter).replace(/\n/g,"<br>");
+  set("premiumSignature",current.yourName?`Com todo meu amor,\n${current.yourName} ♥`:"Com todo meu amor, ♥");
+
+  if($("premiumReasonGrid")) $("premiumReasonGrid").innerHTML="";
+
+  let premiumReasonIndex=0;
+  const showPremiumReason=()=>{
+    set("premiumReasonText",lines[premiumReasonIndex]||"Seu sorriso ilumina meus dias.");
+    set("premiumReasonCounter",`Motivo ${premiumReasonIndex+1} de 100`);
+  };
+  showPremiumReason();
+  $("premiumNextReason")?.addEventListener("click",()=>{premiumReasonIndex=(premiumReasonIndex+1)%100;showPremiumReason()});
+  $("premiumPrevReason")?.addEventListener("click",()=>{premiumReasonIndex=(premiumReasonIndex-1+100)%100;showPremiumReason()});
+  $("premiumRevealReason")?.addEventListener("click",()=>{premiumReasonIndex=(premiumReasonIndex+1)%100;showPremiumReason()});
+
+  $("premiumEnvelope")?.addEventListener("click",()=>$("premiumLetterPaper")?.classList.toggle("open"));
+  $("premiumSurpriseButton")?.addEventListener("click",()=>{
+    $("premiumSurpriseBefore").style.display="none";
+    $("premiumSurpriseAfter").hidden=false;
+    burst(24);
+  });
+  $("premiumOpenMusic")?.addEventListener("click",async()=>{await playMusic();$("premium-inicio")?.scrollIntoView({behavior:"smooth"})});
+
+  if(plan==="premium"){
+    const premiumNav={"Início":"#premium-inicio","Nossa História":"#premium-historia","Momentos":"#premium-momentos","Motivos":"#premium-motivos","Carta":"#premium-carta","Surpresa":"#premium-surpresa"};
+    document.querySelectorAll(".navbar nav a").forEach(a=>{const label=a.textContent.trim();if(premiumNav[label])a.href=premiumNav[label]});
+    document.querySelector(".navbar .logo")?.setAttribute("href","#premium-inicio");
+  }
+
+  $("premiumCheckoutButton")?.addEventListener("click",async()=>{
+    if(!data){location.href="index.html#planos";return}
+    const b=$("premiumCheckoutButton");
+    b.disabled=true;b.textContent="Preparando pagamento...";
+    try{
+      const payload={plan:data.plan,customer:{loveName:data.loveName||"",yourName:data.yourName||"",loveMessage:data.loveMessage||"",loveDate:data.loveDate||"",loveMusic:data.loveMusic||"",loveStory:data.loveStory||"",reason1:lines[0]||"",reason2:lines[1]||"",reason3:lines[2]||"",reasons100:data.reasons100||"",loveLetter:data.loveLetter||"",loveSurprise:data.loveSurprise||"",photoData:data.photoData||"",customization:data.customization||{}}};
+      const r=await fetch(`${API_URL}/api/create-checkout`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      const result=await r.json().catch(()=>({}));
+      if(!r.ok||!result.link)throw new Error(result.error||result.message||"Não foi possível criar o pagamento.");
+      location.href=result.link;
+    }catch(e){
+      alert(e.message||"Não foi possível iniciar o pagamento.");
+      b.disabled=false;b.textContent="Continuar para pagamento ♥";
+    }
+  });
+
+})();
+</script>
+
+<style id="single-reason-only">
+/* Apenas um motivo visível por vez. A lista completa continua existindo nos dados
+   para o botão "Revelar outro motivo", mas não é exibida como uma grade. */
+#motivos .reason-grid,
+#premium-motivos .px-reason-grid,
+#premiumReasonGrid {
+  display: none !important;
+}
+</style>
+
+</body>
+</html>
