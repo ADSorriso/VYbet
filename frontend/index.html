@@ -1,121 +1,63 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VYBET — Protótipo</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VYBET — Cassino Demo</title>
+  <meta name="description" content="Jogos originais de demonstração VYBET, apenas com créditos fictícios.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="app-shell">
-  <header class="topbar">
-    <a class="brand" href="#"><span>VY</span><strong>BET</strong></a>
-    <nav class="topnav">
-      <a class="active" href="#esportes"><img class="ui-icon" src="assets/icons/football.svg" alt=""> Esportes</a>
-      <a href="#live"><img class="ui-icon" src="assets/icons/live.svg" alt=""> Ao Vivo</a>
-      <a href="#casino" data-page="casino"><img class="ui-icon" src="assets/icons/casino.svg" alt=""> Cassino</a>
-      <a href="#casino" data-page="casino-live">✦ Cassino Ao Vivo</a>
-      <a href="#promocoes" data-page="promotions"><img class="ui-icon" src="assets/icons/promotions.svg" alt=""> Promoções</a>
-      <a href="#resultados" data-page="results"><img class="ui-icon" src="assets/icons/results.svg" alt=""> Resultados</a>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="VYBET início">VY<strong>BET</strong></a>
+  <nav class="topnav" aria-label="Navegação principal">
+    <button class="nav-link active" data-filter="Todos">Cassino</button>
+    <button class="nav-link" data-filter="Slots">Slots</button>
+    <button class="nav-link" data-filter="Mesa">Jogos de mesa</button>
+    <button class="nav-link" data-filter="Instantâneos">Instantâneos</button>
+  </nav>
+  <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar jogos..." aria-label="Buscar jogos"></label>
+  <div class="top-actions"><button class="login" data-page="login">Entrar</button><button class="deposit" data-page="signup">Criar conta</button></div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-label">CASSINO</div>
+    <nav aria-label="Categorias">
+      <button class="side-link active" data-filter="Todos"><span>⌂</span>Início</button>
+      <button class="side-link" data-filter="Slots"><span>◆</span>Slots</button>
+      <button class="side-link" data-filter="Mesa"><span>♠</span>Jogos de mesa</button>
+      <button class="side-link" data-filter="Instantâneos"><span>⚡</span>Instantâneos</button>
+      <button class="side-link" data-filter="Favoritos"><span>☆</span>Favoritos</button>
     </nav>
-    <div class="search"><img class="search-icon" src="assets/icons/search.svg" alt=""><input placeholder="Buscar jogos, times, campeonatos..."></div>
-    <div class="top-actions">
-      <div class="vip-badge" data-page="vip" role="button" tabindex="0">
-        <img src="assets/icons/crown.svg" alt="">
-        <span>VIP</span>
+    <div class="side-label side-sep">MINHA ÁREA</div>
+    <button class="side-link" data-page="history"><span>◷</span>Minhas partidas</button>
+    <button class="side-link" data-page="profile"><span>◎</span>Minha conta</button>
+    <div class="sidebar-note"><strong>Modo demonstração</strong><p>Jogue apenas com créditos fictícios, sem depósitos ou saques.</p><button class="subtle" data-reset-demo>Reiniciar demonstração</button></div>
+  </aside>
+  <main class="content" id="main">
+    <div class="account-strip"><p><span class="status-dot"></span> Modo demonstração</p><div class="wallet"><small>Créditos locais</small><strong id="demo-balance">1.000</strong></div></div>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">VYBET CASINO</p><h1>Seu próximo<br>jogo <em>começa aqui.</em></h1><p>Explore a coleção de jogos originais, em um ambiente de demonstração sem dinheiro real.</p><button class="primary" data-filter="Todos">Explorar jogos <span>→</span></button></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orb1"></div><div class="orbit orb2"></div><div class="hero-chip chip-one">VY</div><div class="hero-card card-back"><span>♦</span><b>K</b></div><div class="hero-card card-front"><b>A</b><span>♠</span><b>A</b></div><div class="hero-chip chip-two">★</div><div class="hero-dice">⚄</div></div>
+    </section>
+    <section class="catalog-section" aria-labelledby="catalog-heading">
+      <div class="section-head"><div><h2 id="catalog-heading">Jogos em destaque</h2><p id="catalog-count">4 jogos de demonstração</p></div></div>
+      <div class="filters" aria-label="Filtrar catálogo">
+        <button class="on" data-filter="Todos">Todos</button><button data-filter="Slots">Slots</button><button data-filter="Mesa">Jogos de mesa</button><button data-filter="Instantâneos">Instantâneos</button><button data-filter="Favoritos">☆ Favoritos</button>
       </div>
-      <button class="login" data-page="login">Entrar</button>
-      <button class="deposit" data-page="signup">Criar conta</button>
-    </div>
-  </header>
-
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="side-title">PRINCIPAL</div>
-      <a class="side-link active" href="#"><span><img class="ui-icon" src="assets/icons/home.svg" alt=""></span> Início</a>
-      <a class="side-link" href="#live"><span><img class="ui-icon" src="assets/icons/live.svg" alt=""></span> Ao Vivo <em>32</em></a>
-      <a class="side-link" href="#esportes"><span><img class="ui-icon" src="assets/icons/upcoming.svg" alt=""></span> Próximos Jogos</a>
-      <a class="side-link" href="#resultados" data-page="results"><span><img class="ui-icon" src="assets/icons/results.svg" alt=""></span> Resultados</a>
-      <a class="side-link" href="#promocoes" data-page="promotions"><span><img class="ui-icon" src="assets/icons/promotions.svg" alt=""></span> Promoções</a>
-      <a class="side-link" href="#apostas" data-page="bets"><span><img class="ui-icon" src="assets/icons/bets.svg" alt=""></span> Minhas Apostas</a>
-
-      <div class="side-title sports-title">ESPORTES</div>
-      <div id="sports-list"></div>
-
-      <div class="welcome-bonus" id="promocoes" aria-label="Bônus de boas-vindas"></div>
-    </aside>
-
-    <main class="content">
-      <section class="hero" aria-label="VYBET Sports"></section>
-
-      <section class="sport-tabs sport-tabs-focus" id="esportes">
-        <button class="selected"><img src="assets/icons/football.svg" alt=""><span>Futebol</span></button>
-        <button onclick="document.getElementById('casino').scrollIntoView({behavior:'smooth'})"><img src="assets/icons/casino.svg" alt=""><span>Cassino</span></button>
-      </section>
-
-      <div class="main-grid">
-        <section>
-          <div class="section-head">
-            <h2><i></i> Jogos em Destaque</h2>
-            <div class="filters"><button class="on">Todos</button><button>Futebol</button></div>
-          </div>
-          <div class="match-table" id="matches"></div>
-
-          <div class="section-head competitions-head">
-            <h2><i></i> Principais Competições</h2>
-            <a href="#" data-page="sport">Ver todas →</a>
-          </div>
-          <div class="competitions">
-            <div class="competition" data-league="Premier League"><div class="comp-art premier">PL</div><b>Premier League</b><small>Inglaterra</small></div>
-            <div class="competition" data-league="La Liga"><div class="comp-art laliga">LL</div><b>La Liga</b><small>Espanha</small></div>
-            <div class="competition" data-league="Série A"><div class="comp-art seriea">A</div><b>Série A</b><small>Brasil</small></div>
-            <div class="competition" data-league="Champions League"><div class="comp-art champions">UCL</div><b>Champions League</b><small>Europa</small></div>
-            <div class="competition" data-league="Copa Libertadores"><div class="comp-art libertadores">LIB</div><b>Libertadores</b><small>América do Sul</small></div>
-          </div>
-        </section>
-
-        <section class="live-panel" id="live">
-          <div class="live-head"><h2><span class="live-dot"></span> Ao Vivo</h2><a href="#" data-page="live-all">Ver todos →</a></div>
-          <div class="live-tabs"><button class="on">Futebol <b>12</b></button></div>
-          <div id="live-games"></div>
-        </section>
-      </div>
-
-      <section class="results-placeholder" id="resultados">
-        <div><span>RESULTADOS</span><h2>Resultados e histórico</h2><p>Área preparada para consultar partidas encerradas e resultados.</p></div>
-        <button class="outline">Ver resultados</button>
-      </section>
-    </main>
-
-    <aside class="rightbar" id="apostas">
-      <div class="bet-header"><button class="active">Cupom <b id="bet-count">0</b></button><button data-page="bets">Minhas Apostas</button></div>
-      <div class="bet-types"><button class="active" data-mode="single">Simples</button><button data-mode="multiple">Múltipla</button></div>
-      <div id="bet-slip"></div>
-      <div class="bet-summary">
-        <div class="row"><span>Multiplicador de odds</span><b class="green">+5%</b><label class="toggle"><input type="checkbox" checked><i></i></label></div>
-        <div class="row"><span>Cota total</span><strong id="total-odds">0.00</strong></div>
-        <label class="stake">Valor da aposta<input id="stake" type="number" min="0" value="10"></label>
-        <div class="return"><span>Possível retorno</span><strong id="return">R$ 0,00</strong></div>
-        <button class="bet-button" id="place-bet">Fazer aposta</button>
-      </div>
-      <div class="side-promo" aria-label="Cashback semanal"></div>
-      <div class="casino-mini" id="casino" data-page="casino" aria-label="Cassino"></div>
-    </aside>
-  </div>
+      <div class="casino-grid" id="casino-grid"></div>
+      <div id="empty" class="empty-state" hidden>Nenhum jogo encontrado.</div>
+    </section>
+    <footer><b>VY<span>BET</span></b><p>18+ · Jogos simulados para demonstração. Nenhum crédito possui valor monetário.</p><button class="text-button" data-page="history">Ver histórico</button><button class="text-button mobile-reset" data-reset-demo>Reiniciar demo</button></footer>
+  </main>
 </div>
-
-<div class="page-overlay" id="page-overlay" aria-hidden="true">
-  <div class="page-panel">
-    <button class="page-close" id="page-close" aria-label="Fechar">×</button>
-    <div id="page-content"></div>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
-<script src="js/data.js"></script>
+<dialog id="page-dialog" class="page-dialog" aria-labelledby="page-title">
+  <div class="page-panel"><button class="page-close" id="page-close" aria-label="Fechar">×</button><div id="page-content"></div><div id="dialog-toast" class="dialog-toast" role="status" aria-live="polite" hidden></div></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="js/config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/data.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

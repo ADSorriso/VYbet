@@ -1,25 +1,15 @@
-# VYBET — Protótipo funcional de interface
+# VYBET — Cassino de demonstração
+Frontend estático para testes. Não aceita, paga ou converte dinheiro. Os créditos locais não possuem valor monetário.
 
-Protótipo estático de uma plataforma esportiva com dinheiro/odds fictícios. Não há pagamentos reais, saque, depósito ou integração com uma casa de apostas.
+## Jogos originais
+- Neon Reels: três rolos com símbolos.
+- Roda Esmeralda: seleção de uma entre duas cores.
+- Dados Turbo: escolha do intervalo da soma de dois dados.
+- Black 21: cartas, comprar/parar, banca e empate.
 
-## O que foi implementado
-- Layout desktop inspirado no conceito visual VYBET.
-- Sistema de dados separado em `js/data.js`.
-- Cadastro local de equipes com `id`, esporte, liga e escudo.
-- Escudos estilizados locais para os times exibidos no protótipo.
-- Partidas e jogos ao vivo modelados por IDs.
-- Cupom funcional: adicionar, substituir seleção da mesma partida, remover e recalcular cota/retorno.
-- Alternância Simples/Múltipla no protótipo.
-- Filtros de esporte e busca por time/campeonato.
-- Favoritos visuais.
+Filtros, busca, favoritos, saldo fictício e últimas 100 rodadas são locais ao navegador e separados por usuário/visitante. Rodadas incompletas de Black 21 são canceladas ao fechar a janela. Nenhum jogo usa os endpoints esportivos ou o saldo atual do backend. Login, cadastro e perfil continuam usando a configuração já existente. Recuperação de senha ainda não foi implementada.
 
-## Próxima etapa
-Substituir os dados fictícios por um backend próprio e uma fonte licenciada de dados esportivos. O TheSportsDB documenta endpoints para buscar equipes, listar equipes de uma liga e obter `strBadge`; a disponibilidade e os limites dependem do plano da API. Consulte a documentação oficial antes de usar em produção.
+**Importante:** a simulação roda no cliente e não representa infraestrutura para jogos com dinheiro real. Não existe integração com provedores, cassino ao vivo, pagamento, saque, depósito ou liquidação no servidor.
 
-https://www.thesportsdb.com/documentation
-
-## Observação sobre escudos
-Os arquivos em `assets/teams/` desta versão são **escudos estilizados para protótipo**, não cópias oficiais dos emblemas. Para uma versão comercial, devemos integrar uma fonte de dados/artwork com direitos de uso adequados.
-
-## Como testar
-Abra `index.html` em um navegador. Para testar recursos que dependam de `fetch` no futuro, use um servidor local (por exemplo, Live Server).
+## Testar
+Na pasta frontend, execute `python -m http.server 8000` e abra `http://localhost:8000`.
