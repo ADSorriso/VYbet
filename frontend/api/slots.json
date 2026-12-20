@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "mode": "reference_only",
+  "total": 7,
+  "games": [
+    {
+      "id": "fortune-tiger",
+      "name": "Fortune Tiger",
+      "provider": "PG Soft",
+      "category": "Slots",
+      "launchUrl": null
+    },
+    {
+      "id": "fortune-ox",
+      "name": "Fortune Ox",
+      "provider": "PG Soft",
+      "category": "Slots",
+      "launchUrl": null
+    },
+    {
+      "id": "fortune-rabbit",
+      "name": "Fortune Rabbit",
+      "provider": "PG Soft",
+      "category": "Slots",
+      "launchUrl": null
+    },
+    {
+      "id": "gates-of-olympus",
+      "name": "Gates of Olympus",
+      "provider": "Pragmatic Play",
+      "category": "Slots",
+      "launchUrl": null
+    },
+    {
+      "id": "sweet-bonanza",
+      "name": "Sweet Bonanza",
+      "provider": "Pragmatic Play",
+      "category": "Slots",
+      "launchUrl": null
+    },
+    {
+      "id": "sugar-rush",
+      "name": "Sugar Rush",
+      "provider": "Pragmatic Play",
+      "category": "Slots",
+      "launchUrl": null
+    },
+    {
+      "id": "sweet-rush-bonanza",
+      "name": "Sweet Rush Bonanza",
+      "provider": "Pragmatic Play",
+      "category": "Slots",
+      "launchUrl": null
+    }
+  ]
+}
